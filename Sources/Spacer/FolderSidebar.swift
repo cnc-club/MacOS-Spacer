@@ -3,7 +3,7 @@ import SwiftUI
 struct Folder: Identifiable {
     let url: URL
     var id: String { url.path }
-    var name: String { url.path == "/" ? "Диск /" : url.lastPathComponent }
+    var name: String { url.path == "/" ? T("Disk /") : url.lastPathComponent }
 }
 
 @MainActor final class FolderBrowser: ObservableObject {
@@ -36,6 +36,7 @@ struct Folder: Identifiable {
 }
 
 struct FolderSidebar: View {
+    @AppStorage("appLanguage") private var language = "en"
     let currentURL: URL?
     let disabled: Bool
     let navigate: (URL) -> Void
@@ -75,7 +76,7 @@ struct FolderSidebar: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Папки на диске").font(.headline)
+            Text(T("Folders")).font(.headline)
             ScrollViewReader { proxy in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 2) { folderRow(Folder(url: URL(fileURLWithPath: "/")), depth: 0) }
@@ -88,7 +89,7 @@ struct FolderSidebar: View {
                 .onChange(of: currentURL) { _ in reveal(); if let currentURL { proxy.scrollTo(currentURL.path, anchor: .center) } }
             }
             Divider()
-            Text("Закрытые папки требуют разрешения macOS. При необходимости добавьте Spacer в «Конфиденциальность и безопасность → Полный доступ к диску».")
+            Text(T("Some folders require macOS permission. Add Spacer in Privacy & Security → Full Disk Access if needed."))
                 .font(.caption).foregroundStyle(.secondary)
         }
         .padding(12).frame(minWidth: 200, idealWidth: 240, maxWidth: 320)
@@ -114,7 +115,7 @@ struct FolderSidebar: View {
                 } label: {
                     Image(systemName: expanded.contains(folder.id) ? "chevron.down" : "chevron.right")
                         .font(.system(size: 10, weight: .semibold)).frame(width: 14, height: 24)
-                }.buttonStyle(.plain).accessibilityLabel("Раскрыть \(folder.name)")
+                }.buttonStyle(.plain).accessibilityLabel(T(expanded.contains(folder.id) ? "Collapse %@" : "Expand %@", folder.name))
                 Button { select(folder.url) } label: {
                     Label(folder.name, systemImage: folder.id == "/" ? "internaldrive" : "folder")
                         .lineLimit(1).truncationMode(.middle).frame(maxWidth: .infinity, alignment: .leading)
@@ -127,7 +128,7 @@ struct FolderSidebar: View {
                 if let children = browser.children[folder.id] {
                     ForEach(children) { child in folderRow(child, depth: depth + 1) }
                 } else if browser.errors[folder.id] != nil {
-                    Text("Нет доступа").font(.caption).foregroundStyle(.secondary).padding(.leading, CGFloat(depth + 1) * 12)
+                    Text(T("Access denied")).font(.caption).foregroundStyle(.secondary).padding(.leading, CGFloat(depth + 1) * 12)
                 } else {
                     ProgressView().controlSize(.small).padding(.leading, CGFloat(depth + 1) * 12)
                 }

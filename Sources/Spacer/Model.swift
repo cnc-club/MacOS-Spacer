@@ -35,9 +35,9 @@ enum Scanner {
     static func recommendation(_ url: URL, modified: Date?, now: Date = Date()) -> String? {
         let path = url.path
         let age = now.timeIntervalSince(modified ?? now) / 86400
-        if path.contains("/Library/Caches/"), age > 30 { return "Кэш: не изменялся более 30 дней. Закройте соответствующее приложение перед очисткой." }
-        if path.contains("/Library/Logs/"), age > 30 { return "Журнал старше 30 дней. Может пригодиться для диагностики." }
-        if path.contains("/Downloads/"), age > 30, ["dmg", "pkg", "zip", "tar", "gz"].contains(url.pathExtension.lowercased()) { return "Старый установщик или архив в Загрузках. Проверьте, что содержимое уже установлено или сохранено." }
+        if path.contains("/Library/Caches/"), age > 30 { return "Cache unchanged for over 30 days. Quit the related app before cleanup." }
+        if path.contains("/Library/Logs/"), age > 30 { return "Log older than 30 days. It may still be useful for troubleshooting." }
+        if path.contains("/Downloads/"), age > 30, ["dmg", "pkg", "zip", "tar", "gz"].contains(url.pathExtension.lowercased()) { return "Old installer or archive in Downloads. Check that its contents are installed or saved." }
         return nil
     }
     static func excludedPaths(for root: URL) -> Set<String> {
@@ -104,7 +104,14 @@ enum Scanner {
         return path.hasPrefix(base == "/" ? "/" : base + "/") && path.hasPrefix(home + "/") && !["Library", "Documents", "Desktop", "Downloads", "Pictures", "Music", "Movies"].map { home + "/" + $0 }.contains(path) && !path.hasPrefix(home + "/Library/")
     }
 }
-func bytes(_ value: Int64) -> String { ByteCountFormatter.string(fromByteCount: value, countStyle: .file) }
+func bytes(_ value: Int64) -> String {
+    let units = ["B", "KB", "MB", "GB", "TB", "PB"]
+    var amount = Double(max(0, value)); var unit = 0
+    while amount >= 1000 && unit < units.count - 1 { amount /= 1000; unit += 1 }
+    let formatter = NumberFormatter(); formatter.locale = Locale(identifier: Localization.language)
+    formatter.maximumFractionDigits = unit == 0 ? 0 : 1
+    return (formatter.string(from: NSNumber(value: amount)) ?? String(amount)) + " " + T(units[unit])
+}
 
 enum FolderNavigation {
     static func canonical(_ url: URL) -> URL {
@@ -137,7 +144,7 @@ struct VolumeSpace {
         guard let attributes = try? FileManager.default.attributesOfFileSystem(forPath: url.path),
               let total = attributes[.systemSize] as? NSNumber,
               let free = attributes[.systemFreeSize] as? NSNumber else { return nil }
-        let name = (try? url.resourceValues(forKeys: [.volumeNameKey]))?.volumeName ?? "Диск"
+        let name = (try? url.resourceValues(forKeys: [.volumeNameKey]))?.volumeName ?? T("Disk")
         return VolumeSpace(name: name, total: total.int64Value, available: free.int64Value)
     }
 }

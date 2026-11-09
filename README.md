@@ -1,60 +1,96 @@
 # Spacer
 
-Нативное приложение macOS 13+ для анализа места на диске. Выберите папку: приложение сканирует её в фоне, сортирует дерево по убыванию логического размера и строит интерактивную диаграмму с двумя кольцами. Внутреннее кольцо показывает непосредственное содержимое текущей папки, внешнее — его дочерние объекты. Сумма включает всё доступное содержимое на любой глубине. Переход по папкам обновляет диаграмму; стрелка возвращает на уровень выше. Пустые файлы не имеют сектора. Пакеты приложений и медиатеки показаны одним объектом.
+**A simple, free utility for checking disk space on macOS.**
 
-Поиск работает по пути; фильтр «Кандидаты» оставляет рекомендации. Дерево раскрывается, файлы открываются в Finder. Удаление — только отмеченные пользователем объекты, после отдельного подтверждения, через системную Корзину. Системные пути, верхние папки домашнего каталога и содержимое Library защищены от удаления в этой версии. Кэш и журналы Library можно изучать и открывать в Finder.
+See how much space is free, find what takes up room, and explore your folders with a two-level disk usage chart. Spacer runs locally, has no subscriptions or ads, and never sends your file list to a server.
 
-## Запуск
+![Spacer disk overview](docs/screenshots/overview.png)
 
-Требуются Apple Command Line Tools (Swift 5.9+).
+## Features
+
+- Free space and total capacity for the current volume, refreshed every 30 seconds.
+- A folder tree from the disk root, clickable path breadcrumbs, and keyboard navigation.
+- Two chart rings: the current folder’s contents and one more level of subfolders.
+- Search by name or path, size sorting, and cleanup suggestions with explanations.
+- A quick initial folder listing while sizes are calculated in the background.
+- Saved scan results for faster navigation during the current session.
+- English by default, with Russian available from the language menu.
+- Selected items move to macOS Trash only after confirmation. Nothing is automatically deleted.
+
+## Install
+
+Requirements: **macOS 13 or later** and **Apple Command Line Tools with Swift 5.9 or later**. The steps below build an app for your Mac’s architecture; a prebuilt, notarized installer is not currently provided.
+
+1. Download this repository, or clone it:
+
+   ```sh
+   git clone https://github.com/cnc-club/MacOS-Spacer.git
+   cd MacOS-Spacer
+   ```
+2. Open Terminal in the project folder. If Command Line Tools are not installed, run `xcode-select --install` and complete Apple's installer.
+3. Build the application:
+
+   ```sh
+   ./build-app.sh
+   ```
+
+4. In Finder, open the `dist` folder and drag **Spacer.app** into **Applications**.
+5. Open Spacer from Applications, then click **Choose folder…** or **Scan disk**.
+
+The build script signs the app locally. It is not Developer ID signed or notarized; macOS may ask you to approve opening a locally built app. The application and its language resources are contained in `Spacer.app` and do not require the source folder after installation.
+
+To run from source without installing:
 
 ```sh
 swift run Spacer
 ```
 
-Для сборки приложения:
+For a faster development build:
 
 ```sh
-./build-app.sh
-open dist/Spacer.app
+./build-app.sh debug
 ```
 
-Приложение локальное, без сервера и передачи списка файлов. Для закрытых macOS каталогов может потребоваться разрешение в настройках конфиденциальности. Ошибки доступа показываются счётчиком; неполный размер нельзя считать полным размером диска.
+### Access to protected folders
 
-## Рекомендации
+Some macOS folders require extra permission. If necessary, add **Applications/Spacer.app** in **System Settings → Privacy & Security → Full Disk Access**, then quit and reopen Spacer. macOS may still restrict some system locations. The app does not request an administrator password or change permissions itself. Inaccessible items are counted in the status bar.
 
-Правила эвристические, не устанавливают ненужность файла:
+## Use
 
-- Кэш в Library/Caches без изменений 30 дней — кандидат на проверку, перед очисткой нужно закрыть приложение.
-- Журналы Library/Logs без изменений 30 дней — могут понадобиться для диагностики.
-- Установщики и архивы в Downloads без изменений 30 дней — проверить, установлены ли программы и сохранено ли содержимое.
-- Документы, фотографии, приложения и большие либо старые файлы сами по себе не получают рекомендацию.
+Choose a folder or scan the disk from `/`. The list appears first; unknown sizes show `…` until the scan finishes. You can browse elsewhere while a scan is running: the previous scan is cancelled, and its late results cannot overwrite the new view.
 
-Порог 30 дней — выбранная в проекте эвристика, а не правило Apple. Дата изменения не равна последнему использованию. Символические ссылки не обходятся. Размеры логические: жёсткие ссылки, APFS-клоны, сжатие и облачные файлы могут влиять на реальное место. Поиск дубликатов по хэшу пока не реализован. Сканирование не изменяет файлы. Автоматическая очистка отсутствует.
+Click a folder in the tree, a breadcrumb, or a chart sector to navigate. Click a file to reveal it in Finder. Click a tree row to focus keyboard navigation:
 
-Основания: [Apple: управление хранилищем](https://support.apple.com/guide/mac-help/change-storage-settings-mchl3d437fbc/mac), [Apple: назначение кэша](https://developer.apple.com/documentation/foundation/using-the-file-system-effectively), [Apple: перемещение в Корзину](https://developer.apple.com/documentation/foundation/filemanager/trashitem(at:resultingitemurl:)), [Apple: освобождение места](https://support.apple.com/en-sg/102624). После перемещения место освобождается при очистке Корзины; Spacer её не очищает.
+| Key | Action |
+| --- | --- |
+| ↑ / ↓ | Move through visible folders |
+| → | Expand a branch, or select its first child |
+| ← | Collapse a branch, or select its parent if already collapsed |
 
-Проверки: `./check.sh` (не требуют Xcode или XCTest). Проверки используют временные файлы и не удаляют пользовательские данные.
+Choose **English** or **Русский** from the language menu. This changes Spacer's labels, explanations, status messages and size formatting without restarting or losing your current scan. System dialogs, operating-system error messages, disk names and filenames retain their own language.
 
-## Проверено в этой среде
+## Cleanup suggestions and limits
 
-Сборка и запуск `.app` на macOS 26.2 (Apple Silicon), отображение дерева и диаграммы. `./check.sh` завершился успешно: вложенные размеры, сортировка, символические ссылки, остановка, условия рекомендаций, защищённые пути и границы выбранной папки. Перемещение реальных пользовательских файлов не выполнялось. Для локальной проверки собрана debug-версия в `dist/Spacer.app`; скрипт без аргумента собирает release.
+Suggestions are prompts for review, not proof that a file is unnecessary:
 
+- Caches unchanged for more than 30 days: quit the related app before cleanup.
+- Logs older than 30 days: they may still help with troubleshooting.
+- Old installers and archives in Downloads: check that their contents are installed or saved elsewhere.
 
-## Навигация по всему диску
+The 30-day threshold is a project heuristic, not an Apple rule. A modification date is not a last-used date. Large files, old personal documents, photos and applications are not labelled unnecessary based on size or age alone. Duplicate detection is not implemented.
 
-Кнопка «Весь диск» запускает анализ от `/`. Выбор папки открывается в текущем каталоге или в корне диска. Слева находится отдельное дерево: папки раскрываются по запросу, путь от корня к текущему каталогу раскрывается автоматически. Нажатие на папку обновляет список и диаграмму; переход в уже просканированную папку использует имеющийся результат, выход за границы исходной папки запускает новый анализ. Стрелка вверх работает до `/`.
+Deletion is intentionally limited to eligible items inside your home folder. Standard top-level home folders, Library and paths outside home are protected from deletion in this version; they can still be analysed. Spacer does not empty Trash. Moving items to Trash does not free space until you empty it yourself.
 
-Анализ не ограничен домашним каталогом: доступны Applications, Library, другие пользователи и подключённые диски в пределах разрешений macOS. Скрытые папки учитываются. Символические ссылки и пакеты не раскрываются в навигационном дереве; содержимое пакетов учитывается в размере как раньше. Для приватных каталогов может понадобиться добавить собранный Spacer.app в «Системные настройки → Конфиденциальность и безопасность → Полный доступ к диску» и перезапустить приложение. Приложение не запрашивает пароль администратора и не меняет разрешения само.
+Sizes are logical file sizes. APFS clones, hard links, compression, cloud placeholders and snapshots can make actual disk usage or recovered space different. Symlinks are not traversed. App packages and libraries are shown as single objects. A scan from `/` excludes `/dev` and `/System/Volumes` to avoid device traversal and counting the same data volume twice; explicit scans of individual folders are still available. These exclusions and access errors are counted separately.
 
-При сканировании от `/` исключаются `/dev` и `/System/Volumes`: первая ветка содержит устройства, вторая повторно представляет системные тома, данные которых уже доступны через обычные пути корня. При явном выборе отдельного каталога это исключение не действует. Счётчики недоступных объектов и исключённых веток показываются отдельно; это не полный учёт физических блоков APFS. Защита удаления остаётся отдельной от доступа к анализу: вне домашнего каталога и в Library флажки удаления заблокированы.
+Background: [Apple storage management](https://support.apple.com/guide/mac-help/change-storage-settings-mchl3d437fbc/mac), [cache directories](https://developer.apple.com/documentation/foundation/using-the-file-system-effectively), and [freeing disk space](https://support.apple.com/en-sg/102624).
 
-## Свободное место, клавиатура и быстрые переходы
+## Contributing and localization
 
-В верхней панели показано свободное место и ёмкость тома текущей папки. Значения обновляются при переходах, после операций и каждые 30 секунд; это свободные байты файловой системы, а не сумма размеров найденных файлов.
+Run the scanner checks with `./check.sh`. They use temporary fixtures and never delete your personal files. Tests cover sizes, sorting, cancellation, links, safe paths, fast lookup and free-space reporting. `python3 scripts/check-localizations.py` checks language keys and placeholders.
 
-Путь над списком состоит из кнопок: нажмите любую папку, чтобы сразу перейти к ней. Щёлкните строку в левом дереве для клавиатурной навигации: ↑/↓ переходят по видимым строкам; → раскрывает ветку либо переходит к первому дочернему каталогу; ← сворачивает ветку, а если она уже свёрнута — переходит к родителю.
+Translations live in `Sources/Spacer/Resources/<language>.lproj/Localizable.strings`. English phrases are stable keys; use `T("English phrase")` for app-owned UI strings and `%@` placeholders for values. Suggestions store keys, not rendered translations. See [the localization guide](docs/LOCALIZATION.md) to add another language.
 
-При первом открытии папки сначала появляется список её непосредственного содержимого, затем в фоне вычисляются размеры. Неизвестные размеры обозначены многоточием; диаграмма появляется после подсчёта. Во время подсчёта можно перейти в другую папку: предыдущий обход отменяется, его запоздавшие результаты не меняют новое окно. Завершённые результаты сохраняются в памяти до закрытия программы. Переход по сохранённому дереву ищет только нужную ветку, без обхода всех файлов. Вложенные строки создаются только при раскрытии, а метаданные при сканировании запрашиваются группой.
+## License
 
-Проверка на временном каталоге из 600 файлов: начальный список 17,9 мс, полный подсчёт 191,8 мс, 1000 обращений к сохранённым путям 84,4 мс. Это локальный замер, а не обещание такой же скорости на больших, сетевых или облачных каталогах. Первичный полный подсчёт по-прежнему зависит от количества объектов и скорости диска.
+Spacer is free and open-source software under the [MIT License](LICENSE). You can use, modify and redistribute it, including commercially, with the required copyright and license notice.

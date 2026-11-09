@@ -17,6 +17,7 @@ struct Ring: Shape {
 }
 struct Segment: Identifiable { let entry: Entry; let start: Double; let end: Double; let inner: Double; let outer: Double; let color: Color; var id: String { entry.id + String(inner) } }
 struct ContentView: View {
+    @AppStorage("appLanguage") private var language = "en"
     @State private var root: Entry?
     @State private var scanID = UUID()
     @State private var cache: [String: Entry] = [:]
@@ -26,7 +27,7 @@ struct ContentView: View {
     @State private var selection = Set<String>()
     @State private var scanning = false
     @State private var scanControl = ScanControl()
-    @State private var status = "Выберите папку для анализа"
+    @State private var status = LocalizedMessage("Choose a folder to scan")
     @State private var query = ""
     @State private var onlySuggested = false
     @State private var confirm = false
@@ -54,18 +55,22 @@ struct ContentView: View {
         VStack(spacing: 0) {
             HStack {
                 Image(systemName: "internaldrive.fill").font(.title).foregroundStyle(.blue)
-                VStack(alignment: .leading) { Text("Spacer").font(.title2.bold()); Text("Понятная картина вашего диска").foregroundStyle(.secondary) }
+                VStack(alignment: .leading) { Text("Spacer").font(.title2.bold()); Text(T("A simple, free disk space utility for macOS")).foregroundStyle(.secondary) }
                 Spacer()
+                Picker(T("Language"), selection: $language) {
+                    Text("English").tag("en")
+                    Text("Русский").tag("ru")
+                }.labelsHidden().frame(width: 95).help(T("Language"))
                 if let volume {
                     VStack(alignment: .trailing, spacing: 4) {
-                        Text("Свободно \(bytes(volume.available)) из \(bytes(volume.total))").font(.callout.bold())
+                        Text(T("Free %@ of %@", bytes(volume.available), bytes(volume.total))).font(.callout.bold())
                         Text(volume.name).font(.caption).foregroundStyle(.secondary)
                         ProgressView(value: Double(max(0, volume.total - volume.available)), total: Double(max(1, volume.total))).frame(width: 180)
                     }.accessibilityElement(children: .combine)
                 }
-                Button("Весь диск") { scan(URL(fileURLWithPath: "/")) }.disabled(scanning)
-                Button("Выбрать папку…", action: choose).disabled(scanning)
-                Button(action: { if let root { scan(root.url) } }) { Image(systemName: "arrow.clockwise") }.disabled(root == nil || scanning)
+                Button(T("Scan disk")) { scan(URL(fileURLWithPath: "/")) }.disabled(scanning)
+                Button(T("Choose folder…"), action: choose).disabled(scanning)
+                Button(action: { if let current { cache.removeAll(); scan(current.url) } }) { Image(systemName: "arrow.clockwise") }.help(T("Refresh")).disabled(root == nil || scanning)
             }.padding(20)
             Divider()
             HSplitView {
@@ -73,22 +78,22 @@ struct ContentView: View {
                 VStack(spacing: 0) {
             if let current {
                 HStack {
-                    Button { navigate(current.url.deletingLastPathComponent()) } label: { Image(systemName: "arrow.up") }.disabled(current.url.path == "/")
+                    Button { navigate(current.url.deletingLastPathComponent()) } label: { Image(systemName: "arrow.up") }.help(T("Parent folder")).disabled(current.url.path == "/")
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 5) {
                             ForEach(FolderNavigation.ancestors(of: current.url), id: \.path) { folder in
                                 if folder.path != "/" { Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary) }
-                                Button(folder.path == "/" ? "Диск /" : folder.lastPathComponent) { navigate(folder) }
+                                Button(folder.path == "/" ? T("Disk /") : folder.lastPathComponent) { navigate(folder) }
                                     .buttonStyle(.plain).help(folder.path)
                             }
                         }.font(.callout)
                     }
 
-                    Spacer(); Text(current.isComplete ? bytes(current.size) : (scanning ? "Подсчёт…" : "Неполно: " + bytes(current.size))).font(.title3.bold())
+                    Spacer(); Text(current.isComplete ? bytes(current.size) : (scanning ? T("Calculating…") : T("Incomplete: %@", bytes(current.size)))).font(.title3.bold())
                 }.padding()
                 HSplitView {
                     VStack(alignment: .leading, spacing: 12) {
-                        HStack { TextField("Поиск по имени или пути", text: $query); Toggle("Кандидаты", isOn: $onlySuggested).toggleStyle(.checkbox) }
+                        HStack { TextField(T("Search by name or path"), text: $query); Toggle(T("Suggestions"), isOn: $onlySuggested).toggleStyle(.checkbox) }
                         ScrollView {
                             LazyVStack(alignment: .leading, spacing: 1) {
                                 ForEach(current.children ?? []) { entry in row(entry, depth: 0) }
@@ -96,35 +101,36 @@ struct ContentView: View {
                         }
                     }.padding().frame(minWidth: 440)
                     VStack(spacing: 16) {
-                        Text("Что занимает место").font(.title3.bold())
+                        Text(T("Space usage")).font(.title3.bold())
                         ZStack {
                             ForEach(current.isComplete ? segments(current) : []) { segment in
                                 Ring(start: segment.start, end: segment.end, inner: segment.inner, outer: segment.outer).fill(segment.color).onTapGesture { if segment.entry.children != nil { navigate(segment.entry.url) } else { NSWorkspace.shared.activateFileViewerSelecting([segment.entry.url]) } }.onHover { hover = $0 ? segment.entry : nil }.help("\(segment.entry.name) · \(bytes(segment.entry.size))")
                             }
-                            VStack { Text(hover?.name ?? current.name).lineLimit(2); Text(current.isComplete ? bytes(hover?.size ?? current.size) : (scanning ? "Подсчёт…" : "Неполно")).bold() }.frame(width: 110).allowsHitTesting(false)
+                            VStack { Text(hover?.name ?? current.name).lineLimit(2); Text(current.isComplete ? bytes(hover?.size ?? current.size) : (scanning ? T("Calculating…") : T("Incomplete"))).bold() }.frame(width: 110).allowsHitTesting(false)
                         }.frame(maxWidth: 400, maxHeight: 400).aspectRatio(1, contentMode: .fit)
-                        Text("Внутреннее кольцо — содержимое папки.\nВнешнее — следующий уровень. Нажмите для перехода.").font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                        Text("Размеры логические: APFS, сжатие и облачные файлы могут влиять на реально освобождаемое место.").font(.caption).foregroundStyle(.secondary)
+                        Text(T("Inner ring: this folder’s contents.\nOuter ring: one level deeper. Click to explore.")).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                        Text(T("Logical sizes. APFS, compression and cloud files can affect the space actually recovered.")).font(.caption).foregroundStyle(.secondary)
                         Spacer()
                     }.padding(24).frame(minWidth: 340)
                 }
             } else {
                 Spacer(); Image(systemName: "chart.pie.fill").font(.system(size: 72)).foregroundStyle(.blue)
-                Text("Найдите место для важного").font(.largeTitle.bold()).padding(.top)
-                Text("Дерево папок, два уровня на диаграмме и рекомендации с объяснениями.").foregroundStyle(.secondary)
-                Button("Выбрать папку…", action: choose).padding(); Spacer()
+                Text(T("Make room for what matters")).font(.largeTitle.bold()).padding(.top)
+                Text(T("See your folders, explore disk usage and review cleanup suggestions.")).foregroundStyle(.secondary)
+                Button(T("Choose folder…"), action: choose).padding(); Spacer()
             }
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             Divider()
             HStack {
-                if scanning { ProgressView().controlSize(.small); Button("Остановить") { scanControl.cancel() } }
-                Text(status).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                if scanning { ProgressView().controlSize(.small); Button(T("Stop")) { scanControl.cancel() } }
+                Text(status.text).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                 Spacer()
-                Text("Выбрано: \(selectedEntries.count) · \(bytes(selectedEntries.reduce(0) { $0 + $1.size }))").font(.caption)
-                Button("В Корзину…") { confirm = true }.disabled(selection.isEmpty || scanning)
+                Text(T("Selected: %@ · %@", String(selectedEntries.count), bytes(selectedEntries.reduce(0) { $0 + $1.size }))).font(.caption)
+                Button(T("Move to Trash…")) { confirm = true }.disabled(selection.isEmpty || scanning)
             }.padding()
         }
+        .environment(\.locale, Locale(identifier: language))
         .onReceive(Timer.publish(every: 30, on: .main, in: .common).autoconnect()) { _ in refreshVolume() }
         .onAppear {
             refreshVolume()
@@ -135,10 +141,10 @@ struct ContentView: View {
                 if FileManager.default.fileExists(atPath: url.path, isDirectory: &directory), directory.boolValue { scan(url) }
             }
         }
-        .alert("Переместить выбранные файлы в Корзину?", isPresented: $confirm) {
-            Button("Отмена", role: .cancel) {}
-            Button("В Корзину", role: .destructive, action: trash)
-        } message: { Text("\(selectedEntries.count) объектов, \(bytes(selectedEntries.reduce(0) { $0 + $1.size })). Восстановление доступно из Корзины. Место освободится после её очистки.") }
+        .alert(T("Move selected items to Trash?"), isPresented: $confirm) {
+            Button(T("Cancel"), role: .cancel) {}
+            Button(T("Move to Trash"), role: .destructive, action: trash)
+        } message: { Text(T("%@ items, %@. Restore items from Trash if needed. Space is freed after you empty Trash.", String(selectedEntries.count), bytes(selectedEntries.reduce(0) { $0 + $1.size }))) }
     }
     func matches(_ entry: Entry) -> Bool { (query.isEmpty || entry.url.path.localizedCaseInsensitiveContains(query)) && (!onlySuggested || entry.reason != nil) }
     @ViewBuilder func row(_ entry: Entry, depth: Int) -> some View {
@@ -149,12 +155,12 @@ struct ContentView: View {
                     Image(systemName: entry.children != nil ? "folder.fill" : "doc").foregroundStyle(entry.children != nil ? .blue : .secondary)
                     Button(entry.name) { if entry.children != nil { navigate(entry.url) } else { NSWorkspace.shared.activateFileViewerSelecting([entry.url]) } }.buttonStyle(.plain).lineLimit(1)
                     Spacer(); Text(entry.isComplete ? bytes(entry.size) : "…").monospacedDigit().foregroundStyle(.secondary)
-                    Button { NSWorkspace.shared.activateFileViewerSelecting([entry.url]) } label: { Image(systemName: "magnifyingglass") }.buttonStyle(.borderless)
+                    Button { NSWorkspace.shared.activateFileViewerSelecting([entry.url]) } label: { Image(systemName: "magnifyingglass") }.buttonStyle(.borderless).help(T("Show in Finder"))
                 }
-                if entry.scanExcluded { Text("Исключено из общего анализа. Откройте для отдельного сканирования.").font(.caption).foregroundStyle(.secondary).padding(.leading, 28) }
-                if let reason = entry.reason { Text(reason).font(.caption).foregroundStyle(.orange).padding(.leading, 28) }
+                if entry.scanExcluded { Text(T("Excluded from the full-disk scan. Open to scan separately.")).font(.caption).foregroundStyle(.secondary).padding(.leading, 28) }
+                if let reason = entry.reason { Text(T(reason)).font(.caption).foregroundStyle(.orange).padding(.leading, 28) }
                 if entry.children != nil {
-                    DisclosureGroup("Вложенные объекты", isExpanded: Binding(get: { expandedEntries.contains(entry.id) }, set: { if $0 { expandedEntries.insert(entry.id) } else { expandedEntries.remove(entry.id) } })) {
+                    DisclosureGroup(T("Contents"), isExpanded: Binding(get: { expandedEntries.contains(entry.id) }, set: { if $0 { expandedEntries.insert(entry.id) } else { expandedEntries.remove(entry.id) } })) {
                         if expandedEntries.contains(entry.id) {
                             AnyView(LazyVStack(alignment: .leading) { ForEach(entry.children ?? []) { row($0, depth: depth + 1) } })
                         }
@@ -178,11 +184,11 @@ struct ContentView: View {
         if let cached, cached.children != nil, cached.isComplete, !cached.scanExcluded {
             scanControl.cancel(); scanID = UUID(); scanning = false
             if root?.find(url)?.isComplete != true { root = cached; selection.removeAll() }
-            current = cached; refreshVolume(); status = "Открыто из памяти. Для обновления размеров нажмите ↻."
+            current = cached; refreshVolume(); status = LocalizedMessage("Opened from memory. Click Refresh to update sizes.")
         } else { scan(url) }
     }
-    func choose() { let panel = NSOpenPanel(); panel.canChooseDirectories = true; panel.canChooseFiles = false; panel.prompt = "Анализировать"; panel.directoryURL = current?.url ?? URL(fileURLWithPath: "/"); if panel.runModal() == .OK, let url = panel.url { scan(url) } }
-    func scan(_ url: URL, notice: String? = nil) {
+    func choose() { let panel = NSOpenPanel(); panel.canChooseDirectories = true; panel.canChooseFiles = false; panel.prompt = T("Scan"); panel.directoryURL = current?.url ?? URL(fileURLWithPath: "/"); if panel.runModal() == .OK, let url = panel.url { scan(url) } }
+    func scan(_ url: URL, notice: LocalizedMessage? = nil) {
         let url = FolderNavigation.canonical(url)
         scanControl.cancel()
         let id = UUID(); scanID = id
@@ -191,20 +197,20 @@ struct ContentView: View {
         scanning = true; selection.removeAll(); expandedEntries.removeAll()
         // Show a lightweight listing before traversing the entire subtree.
         current = Entry(url: url, size: 0, children: [], isComplete: false)
-        status = "Открытие \(url.path)…"
+        status = LocalizedMessage("Opening %@…", url.path)
         refreshVolume()
         DispatchQueue.global(qos: .userInitiated).async {
             let preview = Scanner.preview(url)
             DispatchQueue.main.async {
                 guard scanID == id else { return }
-                root = preview; current = preview; status = "Подсчёт размеров \(url.path)… Можно переходить в другие папки."
+                root = preview; current = preview; status = LocalizedMessage("Calculating sizes in %@… You can browse other folders.", url.path)
             }
             let result = Scanner.scan(url, cancelled: { control.isCancelled })
             DispatchQueue.main.async {
                 guard scanID == id else { return }
                 root = result.root; current = result.root; scanning = false
                 if !control.isCancelled { cache[url.path] = result.root }
-                status = (notice.map { $0 + " · " } ?? "") + (control.isCancelled ? "Сканирование остановлено, размеры неполные. " : "Анализ завершён. ") + "Пропущено недоступных объектов: \(result.skipped). Исключено служебных веток: \(result.excluded). Рекомендации требуют вашей проверки."
+                status = .joined([notice, LocalizedMessage(control.isCancelled ? "Scan stopped. Sizes are incomplete." : "Scan complete."), LocalizedMessage("Inaccessible items: %@. Excluded system branches: %@. Review suggestions before cleanup.", String(result.skipped), String(result.excluded))].compactMap { $0 })
                 refreshVolume()
             }
         }
@@ -215,10 +221,10 @@ struct ContentView: View {
         let top = chosen.filter { entry in !chosen.contains { entry.id.hasPrefix($0.id + "/") } }
         var errors: [String] = []
         for entry in top {
-            guard Scanner.canTrash(entry.url, root: root.url), entry.url.resolvingSymlinksInPath().path == entry.url.standardizedFileURL.path else { errors.append(entry.name + ": защищённый путь"); continue }
+            guard Scanner.canTrash(entry.url, root: root.url), entry.url.resolvingSymlinksInPath().path == entry.url.standardizedFileURL.path else { errors.append(entry.name + ": " + T("Protected path")); continue }
             do { try FileManager.default.trashItem(at: entry.url, resultingItemURL: nil) } catch { errors.append(entry.name + ": " + error.localizedDescription) }
         }
         cache.removeAll()
-        scan(root.url, notice: errors.isEmpty ? "Выбранное перемещено в Корзину" : "Не удалось переместить: " + errors.joined(separator: "; "))
+        scan(root.url, notice: errors.isEmpty ? LocalizedMessage("Selected items moved to Trash") : LocalizedMessage("Could not move: %@", errors.joined(separator: "; ")))
     }
 }
