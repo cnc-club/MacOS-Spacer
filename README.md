@@ -31,6 +31,7 @@ Requirements: **macOS 13 or later** and **Apple Command Line Tools with Swift 5.
 3. Build the application:
 
    ```sh
+   chmod +x build-app.sh check.sh
    ./build-app.sh
    ```
 
