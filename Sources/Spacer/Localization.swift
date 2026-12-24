@@ -18,6 +18,7 @@ enum Localization {
         let path = resourceBundle.path(forResource: language, ofType: "lproj")
         let bundle = path.flatMap(Bundle.init(path:)) ?? resourceBundle
         let format = bundle.localizedString(forKey: key, value: key, table: nil)
+        guard !arguments.isEmpty else { return format }
         return String(format: format, locale: Locale(identifier: language), arguments: arguments)
     }
 }

@@ -4,6 +4,17 @@ import Darwin
 
 @main struct SpacerApp: App {
     init() {
+        if CommandLine.arguments.contains("--check-processes") {
+            do {
+                let rows = try readProcessItems()
+                guard !rows.isEmpty, rows.contains(where: { $0.id == getpid() }),
+                      rows.allSatisfy({ $0.cpu.isFinite && $0.cpu >= 0 && $0.kb >= 0 }),
+                      rows.filter({ $0.system || $0.id == getpid() }).allSatisfy({ !$0.allowed })
+                else { exit(1) }
+                print("PASS: process sampling, self detection, nonnegative resource values and protected system rows (\(rows.count) processes)")
+                exit(0)
+            } catch { print("FAIL: process sampling"); exit(1) }
+        }
         if CommandLine.arguments.contains("--verify-bundle") {
             let resources = Bundle.main.resourceURL
             let expected = resources?.appendingPathComponent("Spacer_Spacer.bundle")
@@ -20,7 +31,7 @@ import Darwin
             exit(valid ? 0 : 1)
         }
     }
-    var body: some Scene { WindowGroup { ContentView().frame(minWidth: 1200, minHeight: 680) } }
+    var body: some Scene { WindowGroup { UnifiedView().frame(minWidth: 1200, minHeight: 680) } }
 }
 
 struct Ring: Shape {
@@ -75,10 +86,6 @@ struct ContentView: View {
                 Image(systemName: "internaldrive.fill").font(.title).foregroundStyle(.blue)
                 VStack(alignment: .leading) { Text("Spacer").font(.title2.bold()); Text(T("A simple, free disk space utility for macOS")).foregroundStyle(.secondary) }
                 Spacer()
-                Picker(T("Language"), selection: $language) {
-                    Text("English").tag("en")
-                    Text("Русский").tag("ru")
-                }.labelsHidden().frame(width: 95).help(T("Language"))
                 if let volume {
                     VStack(alignment: .trailing, spacing: 4) {
                         Text(T("Free %@ of %@", bytes(volume.available), bytes(volume.total))).font(.callout.bold())
@@ -244,5 +251,27 @@ struct ContentView: View {
         }
         cache.removeAll()
         scan(root.url, notice: errors.isEmpty ? LocalizedMessage("Selected items moved to Trash") : LocalizedMessage("Could not move: %@", errors.joined(separator: "; ")))
+    }
+}
+
+struct UnifiedView: View {
+    @AppStorage("appLanguage") private var language = "en"
+    @State private var tab = CommandLine.arguments.contains("--monitor") ? 1 : 0
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Label("Spacer", systemImage: "gauge.with.dots.needle.50percent").font(.headline)
+                Text(T("Free disk space, CPU and memory in one app")).foregroundStyle(.secondary)
+                Spacer()
+                Picker(T("Language"), selection: $language) {
+                    Text("English").tag("en")
+                    Text("Русский").tag("ru")
+                }.frame(width: 190)
+            }.padding(.horizontal, 20).padding(.vertical, 10)
+            TabView(selection: $tab) {
+                ContentView().tabItem { Label(T("Disk space"), systemImage: "internaldrive") }.tag(0)
+                ProcessDashboard(active: tab == 1).tabItem { Label(T("CPU & Memory"), systemImage: "waveform.path.ecg") }.tag(1)
+            }
+        }.environment(\.locale, Locale(identifier: language))
     }
 }
