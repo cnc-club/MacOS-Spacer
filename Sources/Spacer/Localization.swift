@@ -1,9 +1,13 @@
 import Foundation
 
 enum Localization {
+    static let languages: [(code: String, name: String)] = [
+        ("en", "English"), ("ru", "Русский"), ("zh-Hans", "简体中文"),
+        ("hi", "हिन्दी"), ("es", "Español"), ("ar", "العربية"), ("fr", "Français")
+    ]
     static var language: String {
         let value = UserDefaults.standard.string(forKey: "appLanguage") ?? "en"
-        return ["en", "ru"].contains(value) ? value : "en"
+        return languages.contains(where: { $0.code == value }) ? value : "en"
     }
     static var resourceBundle: Bundle {
         if let resources = Bundle.main.resourceURL,
@@ -15,9 +19,10 @@ enum Localization {
         #endif
     }
     static func text(_ key: String, arguments: [String] = []) -> String {
-        let path = resourceBundle.path(forResource: language, ofType: "lproj")
+        let path = resourceBundle.path(forResource: language.lowercased(), ofType: "lproj")
         let bundle = path.flatMap(Bundle.init(path:)) ?? resourceBundle
         let format = bundle.localizedString(forKey: key, value: key, table: nil)
+        guard !arguments.isEmpty else { return format }
         return String(format: format, locale: Locale(identifier: language), arguments: arguments)
     }
 }

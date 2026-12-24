@@ -1,0 +1,154 @@
+0	%@ 项，%@。如需恢复，请从废纸篓还原。清倒废纸篓后才会释放空间。	%@ आइटम, %@। ज़रूरत हो तो ट्रैश से बहाल करें। ट्रैश खाली करने पर स्थान खाली होगा।	%@ elementos, %@. Puede restaurarlos desde la Papelera. El espacio se libera al vaciarla.	%@ عناصر، %@. يمكن استعادتها من سلة المهملات. تتحرر المساحة بعد إفراغها.	%@ éléments, %@. Restaurez-les depuis la corbeille si nécessaire. L’espace est libéré après l’avoir vidée.
+1	100% CPU = 一个核心 · RSS 内存 ·\s	100% CPU = एक कोर · RSS मेमोरी ·\s	100% CPU = un núcleo · Memoria RSS ·\s	100% CPU = نواة واحدة · ذاكرة RSS ·\s	100% CPU = un cœur · Mémoire RSS ·\s
+2	简单免费的 macOS 磁盘空间工具	macOS के लिए सरल, मुफ़्त डिस्क स्थान उपयोगिता	Una utilidad sencilla y gratuita de espacio en disco para macOS	أداة بسيطة ومجانية لمساحة القرص على macOS	Un utilitaire simple et gratuit d’espace disque pour macOS
+3	AI 聊天。退出前请检查正在进行的请求和下载。	AI चैट। बाहर निकलने से पहले चल रहे अनुरोध और डाउनलोड जाँचें।	Chat con IA. Revise las solicitudes y descargas antes de salir.	دردشة بالذكاء الاصطناعي. تحقق من الطلبات والتنزيلات قبل الإنهاء.	Discussion avec une IA. Vérifiez les requêtes et téléchargements avant de quitter.
+4	访问被拒绝	पहुँच अस्वीकृत	Acceso denegado	رُفض الوصول	Accès refusé
+5	活跃会话：%@	सक्रिय सत्र: %@	Sesiones activas: %@	الجلسات النشطة: %@	Sessions actives : %@
+6	分析照片以用于搜索和分组。	खोज और समूह बनाने के लिए फ़ोटो का विश्लेषण करता है।	Analiza fotos para búsquedas y agrupación.	يحلل الصور للبحث والتجميع.	Analyse les photos pour la recherche et le regroupement.
+7	应用	ऐप	Aplicación	التطبيق	Application
+8	应用	ऐप्स	Aplicaciones	التطبيقات	Applications
+12	缓存已超过 30 天未更改。清理前请退出相关应用。	कैश 30 दिनों से नहीं बदला है। सफ़ाई से पहले संबंधित ऐप बंद करें।	Caché sin cambios desde hace más de 30 días. Cierre la app relacionada antes de limpiarla.	ذاكرة تخزين مؤقت لم تتغير منذ أكثر من 30 يومًا. أنهِ التطبيق المرتبط قبل التنظيف.	Cache inchangé depuis plus de 30 jours. Quittez l’app concernée avant le nettoyage.
+13	正在计算 %@ 中的大小…您可以浏览其他文件夹。	%@ में आकार की गणना… आप दूसरे फ़ोल्डर देख सकते हैं।	Calculando tamaños en %@… Puede explorar otras carpetas.	جارٍ حساب الأحجام في %@… يمكنك تصفح مجلدات أخرى.	Calcul des tailles dans %@… Vous pouvez parcourir d’autres dossiers.
+14	正在计算…	गणना जारी…	Calculando…	جارٍ الحساب…	Calcul…
+15	取消	रद्द करें	Cancelar	إلغاء	Annuler
+16	请在系统设置中检查登录项。	सिस्टम सेटिंग में लॉगिन आइटम जाँचें।	Revise los ítems de inicio en Ajustes del Sistema.	تحقق من عناصر الدخول في إعدادات النظام.	Vérifiez les éléments d’ouverture dans Réglages Système.
+17	检查并下载 macOS 更新。	macOS अपडेट जाँचता और डाउनलोड करता है।	Busca y descarga actualizaciones de macOS.	يتحقق من تحديثات macOS وينزلها.	Recherche et télécharge les mises à jour de macOS.
+18	检查证书是否可信。	प्रमाणपत्रों का भरोसा जाँचता है।	Comprueba la confianza de los certificados.	يتحقق من موثوقية الشهادات.	Vérifie la confiance des certificats.
+19	选择要扫描的文件夹	स्कैन करने के लिए फ़ोल्डर चुनें	Elija una carpeta para analizar	اختر مجلدًا للفحص	Choisissez un dossier à analyser
+20	选择文件夹…	फ़ोल्डर चुनें…	Elegir carpeta…	اختيار مجلد…	Choisir un dossier…
+21	合盖支持	ढक्कन बंद होने पर सहायता	Uso con la tapa cerrada	العمل مع إغلاق الغطاء	Utilisation couvercle fermé
+22	合上 MacBook 的盖子需要可选的睡眠服务。请通过 macOS 管理员授权完成一次设置。显示就绪状态后再合盖。	MacBook का ढक्कन बंद रखने के लिए वैकल्पिक स्लीप सेवा चाहिए। macOS व्यवस्थापक की अनुमति से एक बार सेटअप करें। तैयार स्थिति आने पर ही ढक्कन बंद करें।	Cerrar la tapa del MacBook requiere el servicio opcional de reposo. Configúrelo una vez con autorización de administrador de macOS. Espere al estado listo antes de cerrar la tapa.	إغلاق غطاء MacBook يتطلب خدمة السكون الاختيارية. أعدّها مرة واحدة بموافقة مسؤول macOS. انتظر حالة الجاهزية قبل إغلاق الغطاء.	Fermer le couvercle du MacBook nécessite le service de veille facultatif. Configurez-le une fois avec l’autorisation d’un administrateur macOS. Attendez l’état prêt avant de fermer le couvercle.
+23	编程助手。退出前请等待当前任务完成。	कोडिंग सहायक। बाहर निकलने से पहले सक्रिय कार्य पूरे होने दें।	Asistente de programación. Espere a que terminen las tareas antes de salir.	مساعد برمجة. انتظر اكتمال المهام النشطة قبل الإنهاء.	Assistant de programmation. Attendez la fin des tâches avant de quitter.
+24	折叠 %@	%@ समेटें	Contraer %@	طيّ %@	Réduire %@
+25	收集系统统计信息。	सिस्टम आँकड़े एकत्र करता है।	Recopila estadísticas del sistema.	يجمع إحصاءات النظام.	Collecte les statistiques du système.
+26	%@ 的组件。具体用途未知。	%@ का घटक। सटीक उद्देश्य अज्ञात है।	Componente de %@. Función exacta desconocida.	مكوّن من %@. وظيفته الدقيقة غير معروفة.	Composant de %@. Fonction exacte inconnue.
+27	内容	सामग्री	Contenido	المحتويات	Contenu
+28	无法移动：%@	स्थानांतरित नहीं हुआ: %@	No se pudo mover: %@	تعذر النقل: %@	Déplacement impossible : %@
+29	创建时间机器备份。	Time Machine बैकअप बनाता है।	Crea copias de seguridad de Time Machine.	ينشئ نُسخ Time Machine الاحتياطية.	Crée des sauvegardes Time Machine.
+30	温度过高 — 允许睡眠	तापमान गंभीर है — स्लीप की अनुमति	Temperatura crítica — reposo permitido	حرارة حرجة — السكون مسموح	Température critique — veille autorisée
+31	在进程之间传递通知。	प्रक्रियाओं के बीच सूचनाएँ भेजता है।	Transmite notificaciones entre procesos.	ينقل الإشعارات بين العمليات.	Transmet les notifications entre processus.
+32	开发环境。请检查是否正在构建。	डेवलपमेंट परिवेश। चल रही बिल्ड जाँचें।	Entorno de desarrollo. Compruebe las compilaciones activas.	بيئة تطوير. تحقق من عمليات البناء النشطة.	Environnement de développement. Vérifiez les compilations en cours.
+33	磁盘	डिस्क	Disco	القرص	Disque
+34	磁盘 /	डिस्क /	Disco /	القرص /	Disque /
+35	磁盘空间	डिस्क स्थान	Espacio en disco	مساحة القرص	Espace disque
+36	显示程序坞并管理桌面。	Dock दिखाता है और डेस्कटॉप प्रबंधित करता है।	Muestra el Dock y gestiona los escritorios.	يعرض Dock ويدير أسطح المكتب.	Affiche le Dock et gère les bureaux.
+37	绘制窗口。如果占用持续偏高，请关闭不需要的窗口和标签页。	विंडो बनाता है। उपयोग अधिक बना रहे तो अनावश्यक विंडो और टैब बंद करें।	Dibuja las ventanas. Cierre ventanas y pestañas innecesarias si el uso sigue alto.	يرسم النوافذ. أغلق النوافذ وعلامات التبويب غير اللازمة إذا استمر الاستهلاك المرتفع.	Dessine les fenêtres. Fermez les fenêtres et onglets inutiles si l’utilisation reste élevée.
+38	编辑备忘录。	नोट संपादित करता है।	Edita notas.	يحرر الملاحظات.	Modifie les notes.
+39	具体用途未知。退出前请检查名称和路径。	सटीक उद्देश्य अज्ञात। बाहर निकलने से पहले नाम और पथ जाँचें।	Función exacta desconocida. Revise el nombre y la ruta antes de salir.	الوظيفة الدقيقة غير معروفة. تحقق من الاسم والمسار قبل الإنهاء.	Fonction exacte inconnue. Vérifiez le nom et le chemin avant de quitter.
+40	与 iCloud 交换数据。	iCloud से डेटा का आदान-प्रदान करता है।	Intercambia datos con iCloud.	يتبادل البيانات مع iCloud.	Échange des données avec iCloud.
+41	已从全盘扫描中排除。打开后可单独扫描。	पूरे डिस्क स्कैन से बाहर है। अलग स्कैन के लिए खोलें।	Excluido del análisis completo. Ábralo para analizarlo por separado.	مستثنى من فحص القرص الكامل. افتحه لفحصه منفصلًا.	Exclu de l’analyse complète. Ouvrez-le pour l’analyser séparément.
+42	可执行文件	निष्पादन फ़ाइल	Ejecutable	الملف التنفيذي	Exécutable
+43	展开 %@	%@ फैलाएँ	Expandir %@	توسيع %@	Développer %@
+44	提取文件元数据供聚焦搜索使用。	Spotlight खोज के लिए फ़ाइल मेटाडेटा निकालता है।	Extrae metadatos de archivos para Spotlight.	يستخرج بيانات الملفات الوصفية لبحث Spotlight.	Extrait les métadonnées des fichiers pour Spotlight.
+45	文件夹	फ़ोल्डर	Carpetas	المجلدات	Dossiers
+46	%@ 可用，共 %@	%@ खाली, कुल %@	%@ libres de %@	%@ متاحة من %@	%@ libres sur %@
+47	磁盘空间、CPU 和内存，一款应用尽掌握	एक ऐप में डिस्क स्थान, CPU और मेमोरी	Espacio en disco, CPU y memoria en una sola app	مساحة القرص وCPU والذاكرة في تطبيق واحد	Espace disque, CPU et mémoire dans une seule app
+49	无法访问的项目：%@。排除的系统分支：%@。清理前请审核建议。	अप्राप्य आइटम: %@। छोड़ी गई सिस्टम शाखाएँ: %@। सफ़ाई से पहले सुझाव जाँचें।	Elementos inaccesibles: %@. Ramas del sistema excluidas: %@. Revise las sugerencias antes de limpiar.	عناصر يتعذر الوصول إليها: %@. فروع النظام المستثناة: %@. راجع الاقتراحات قبل التنظيف.	Éléments inaccessibles : %@. Branches système exclues : %@. Vérifiez les suggestions avant le nettoyage.
+50	未完成	अधूरा	Incompleto	غير مكتمل	Incomplet
+51	未完成：%@	अधूरा: %@	Incompleto: %@	غير مكتمل: %@	Incomplet : %@
+52	为聚焦搜索建立文件索引。	Spotlight खोज के लिए फ़ाइल सूचकांक बनाता है।	Indexa archivos para Spotlight.	يفهرس الملفات لبحث Spotlight.	Indexe les fichiers pour Spotlight.
+53	内环：当前文件夹的内容。\n外环：下一级内容。点击以浏览。	भीतरी चक्र: इस फ़ोल्डर की सामग्री।\nबाहरी चक्र: एक स्तर नीचे। खोलने के लिए क्लिक करें।	Anillo interior: contenido de esta carpeta.\nAnillo exterior: un nivel más. Haga clic para explorar.	الحلقة الداخلية: محتويات هذا المجلد.\nالخارجية: مستوى أعمق. انقر للاستكشاف.	Anneau intérieur : contenu du dossier.\nAnneau extérieur : niveau suivant. Cliquez pour explorer.
+54	安装 Spacer 合盖服务	Spacer की ढक्कन-बंद सेवा स्थापित करें	Instalar el servicio de tapa cerrada de Spacer	تثبيت خدمة الغطاء المغلق لـ Spacer	Installer le service couvercle fermé de Spacer
+56	活跃会话期间保持唤醒	सक्रिय सत्रों के दौरान जागृत रखें	Mantener despierto durante sesiones activas	البقاء مستيقظًا أثناء الجلسات النشطة	Rester éveillé pendant les sessions actives
+57	保持运行	चलने दें	Mantener activo	إبقاء قيد التشغيل	Laisser actif
+58	请保持 Mac 通风。当温度过高或未接电源且电量不超过 10% 时，Spacer 会允许睡眠。关闭此功能或退出 Spacer 将释放其睡眠请求；其他应用仍可能阻止睡眠。	Mac में हवा का प्रवाह रखें। अत्यधिक गर्मी या बिजली से अलग होने पर बैटरी 10% या कम होने पर Spacer स्लीप की अनुमति देता है। यह सुविधा बंद करने या Spacer से बाहर निकलने पर उसके स्लीप प्रतिबंध हट जाते हैं; दूसरे ऐप स्लीप रोक सकते हैं।	Mantenga el Mac ventilado. Con temperatura crítica o batería al 10% o menos sin enchufar, Spacer permite el reposo. Desactivar esta función o salir de Spacer libera sus solicitudes; otras apps aún pueden impedir el reposo.	حافظ على تهوية Mac. عند حرارة حرجة أو بطارية 10% أو أقل دون شاحن، يسمح Spacer بالسكون. إيقاف هذه الميزة أو إنهاء Spacer يلغي طلباته لمنع السكون؛ قد تمنعه تطبيقات أخرى.	Gardez le Mac ventilé. En cas de chaleur critique ou de batterie à 10% ou moins sans alimentation, Spacer autorise la veille. Désactiver cette fonction ou quitter Spacer libère ses demandes ; d’autres apps peuvent encore empêcher la veille.
+59	请保持此进程运行。如果它属于某个应用，请在保存工作后通过菜单退出该应用。	इस प्रक्रिया को चलने दें। यदि यह किसी ऐप की है तो काम सहेजकर उस ऐप के मेनू से बाहर निकलें।	Mantenga este proceso activo. Si pertenece a una app, salga de ella desde su menú tras guardar el trabajo.	أبقِ هذه العملية قيد التشغيل. إن كانت تتبع تطبيقًا، فأنه التطبيق من قائمته بعد حفظ عملك.	Laissez ce processus actif. S’il appartient à une app, quittez celle-ci depuis son menu après avoir enregistré votre travail.
+60	活跃会话期间 Mac 将保持唤醒	सक्रिय सत्रों के लिए Mac जागृत है	Manteniendo el Mac despierto durante sesiones activas	إبقاء Mac مستيقظًا للجلسات النشطة	Mac maintenu éveillé pour les sessions actives
+61	语言	भाषा	Idioma	اللغة	Langue
+62	为应用加载或显示网页内容。	ऐप्स के लिए वेब सामग्री लोड या प्रदर्शित करता है।	Carga o muestra contenido web para las apps.	يحمّل محتوى الويب أو يعرضه للتطبيقات.	Charge ou affiche du contenu web pour les apps.
+63	日志已超过 30 天，可能仍有助于排查问题。	लॉग 30 दिनों से पुराना है। समस्या जाँच में उपयोगी हो सकता है।	Registro de más de 30 días. Aún puede ser útil para diagnosticar problemas.	سجل أقدم من 30 يومًا. قد يظل مفيدًا لتشخيص المشاكل.	Journal de plus de 30 jours. Il peut encore être utile au diagnostic.
+64	逻辑大小。APFS、压缩和云端文件可能影响实际回收的空间。	तार्किक आकार। APFS, संपीड़न और क्लाउड फ़ाइलें वास्तविक खाली हुए स्थान को प्रभावित कर सकती हैं।	Tamaños lógicos. APFS, la compresión y los archivos en la nube afectan al espacio recuperado.	أحجام منطقية. قد يؤثر APFS والضغط والملفات السحابية في المساحة المستردة فعليًا.	Tailles logiques. APFS, la compression et les fichiers cloud peuvent modifier l’espace réellement récupéré.
+65	电量不足 — 允许睡眠	बैटरी कम है — स्लीप की अनुमति	Batería baja — reposo permitido	بطارية منخفضة — السكون مسموح	Batterie faible — veille autorisée
+67	维持蓝牙连接。	Bluetooth कनेक्शन बनाए रखता है।	Mantiene las conexiones Bluetooth.	يحافظ على اتصالات Bluetooth.	Maintient les connexions Bluetooth.
+68	维护钥匙串服务。	Keychain सेवाओं का रखरखाव करता है।	Mantiene los servicios del Llavero.	يدير خدمات سلسلة المفاتيح.	Maintient les services du trousseau.
+69	维护系统日志。	सिस्टम लॉग का रखरखाव करता है।	Mantiene los registros del sistema.	يدير سجلات النظام.	Maintient les journaux système.
+70	维护照片图库。	Photos लाइब्रेरी का रखरखाव करता है।	Mantiene la fototeca de Fotos.	يدير مكتبة الصور.	Maintient la photothèque.
+71	维护聚焦搜索索引。	Spotlight खोज सूचकांक का रखरखाव करता है।	Mantiene el índice de búsqueda de Spotlight.	يدير فهرس بحث Spotlight.	Maintient l’index de recherche Spotlight.
+72	为重要事物腾出空间	ज़रूरी चीज़ों के लिए जगह बनाएँ	Haga espacio para lo importante	أفسح مساحة لما يهمك	Faites de la place à l’essentiel
+73	管理应用状态和资源。	ऐप की स्थिति और संसाधन प्रबंधित करता है।	Gestiona el estado y los recursos de las apps.	يدير حالة التطبيقات ومواردها.	Gère l’état et les ressources des apps.
+74	管理文件和桌面。	फ़ाइलें और डेस्कटॉप प्रबंधित करता है।	Gestiona archivos y el escritorio.	يدير الملفات وسطح المكتب.	Gère les fichiers et le bureau.
+75	管理照片和视频。	फ़ोटो और वीडियो प्रबंधित करता है।	Gestiona fotos y vídeos.	يدير الصور ومقاطع الفيديو.	Gère les photos et vidéos.
+76	管理电源和睡眠。	पावर और स्लीप प्रबंधित करता है।	Gestiona la energía y el reposo.	يدير الطاقة والسكون.	Gère l’alimentation et la veille.
+77	管理用户会话。	उपयोगकर्ता सत्र प्रबंधित करता है।	Gestiona la sesión del usuario.	يدير جلسة المستخدم.	Gère la session utilisateur.
+78	内存	मेमोरी	Memoria	الذاكرة	Mémoire
+79	即时通讯应用。	संदेश भेजने वाला ऐप।	Aplicación de mensajería.	تطبيق مراسلة.	Application de messagerie.
+80	消息、通话和文件下载。	संदेश, कॉल और फ़ाइल डाउनलोड।	Mensajería, llamadas y descargas de archivos.	المراسلة والمكالمات وتنزيل الملفات.	Messagerie, appels et téléchargements de fichiers.
+11	CPU 和内存	CPU और मेमोरी	CPU y memoria	CPU والذاكرة	CPU et mémoire
+81	将所选项目移到废纸篓？	चुने गए आइटम ट्रैश में भेजें?	¿Mover los elementos seleccionados a la Papelera?	نقل العناصر المحددة إلى سلة المهملات؟	Placer les éléments sélectionnés dans la corbeille ?
+82	移到废纸篓	ट्रैश में भेजें	Mover a la Papelera	نقل إلى سلة المهملات	Placer dans la corbeille
+83	移到废纸篓…	ट्रैश में भेजें…	Mover a la Papelera…	نقل إلى سلة المهملات…	Placer dans la corbeille…
+84	没有活跃会话 — 允许正常睡眠	कोई सक्रिय सत्र नहीं — सामान्य स्लीप की अनुमति	Sin sesiones activas — reposo normal permitido	لا جلسات نشطة — السكون العادي مسموح	Aucune session active — veille normale autorisée
+85	无匹配项	कोई मेल नहीं	Sin coincidencias	لا نتائج مطابقة	Aucun résultat
+86	Downloads 中的旧安装包或压缩包。请确认其内容已安装或保存。	Downloads में पुराना इंस्टॉलर या आर्काइव। जाँचें कि सामग्री स्थापित या सहेजी गई है।	Instalador o archivo antiguo en Downloads. Compruebe que su contenido está instalado o guardado.	مثبّت أو أرشيف قديم في Downloads. تحقق من تثبيت محتواه أو حفظه.	Ancien installateur ou archive dans Downloads. Vérifiez que son contenu est installé ou sauvegardé.
+87	仅计算正在执行的工作。排除计划任务、空闲聊天以及已完成或中断的任务。不读取会话标题和消息。	केवल चल रहा काम गिना जाता है। निर्धारित कार्य, निष्क्रिय चैट और पूरे या बाधित कार्य शामिल नहीं हैं। सत्रों के शीर्षक और संदेश नहीं पढ़े जाते।	Solo cuenta el trabajo en curso. Se excluyen tareas programadas, chats inactivos y tareas terminadas o interrumpidas. No se leen títulos ni mensajes.	يُحتسب العمل الجاري فقط. تُستثنى المهام المجدولة والدردشات الخاملة والمهام المكتملة أو المنقطعة. لا تُقرأ عناوين الجلسات ولا رسائلها.	Seul le travail en cours compte. Les tâches planifiées, discussions inactives et tâches terminées ou interrompues sont exclues. Les titres et messages ne sont pas lus.
+88	登录时启动	लॉगिन पर खोलें	Abrir al iniciar sesión	الفتح عند تسجيل الدخول	Ouvrir à la connexion
+89	已从缓存打开。点击刷新以更新大小。	कैश से खोला गया। आकार अपडेट करने के लिए रीफ़्रेश करें।	Abierto desde la caché. Pulse Actualizar para renovar los tamaños.	فُتح من الذاكرة المؤقتة. انقر تحديث لتحديث الأحجام.	Ouvert depuis le cache. Cliquez sur Actualiser pour mettre à jour les tailles.
+90	正在打开 %@…	%@ खोला जा रहा है…	Abriendo %@…	جارٍ فتح %@…	Ouverture de %@…
+92	上级文件夹	ऊपरी फ़ोल्डर	Carpeta superior	المجلد الأب	Dossier parent
+93	暂停或继续	रोकें या जारी रखें	Pausar o continuar	إيقاف مؤقت أو استئناف	Suspendre ou reprendre
+94	已暂停	रुका हुआ	En pausa	متوقف مؤقتًا	En pause
+95	播放音乐和播客。	संगीत और पॉडकास्ट चलाता है।	Reproduce música y pódcasts.	يشغّل الموسيقى والبودكاست.	Lit de la musique et des podcasts.
+96	播放音乐。	संगीत चलाता है।	Reproduce música.	يشغّل الموسيقى.	Lit de la musique.
+97	进程	प्रक्रिया	Proceso	العملية	Processus
+98	进程	प्रक्रियाएँ	Procesos	العمليات	Processus
+99	已计入的进程：%@。包含应用包内的辅助进程。共享内存可能被重复计算。	शामिल प्रक्रियाएँ: %@। ऐप बंडल के सहायक शामिल हैं। साझा मेमोरी कई बार गिनी जा सकती है।	Procesos incluidos: %@. Se incluyen los auxiliares del paquete de la app. La memoria compartida puede contarse varias veces.	العمليات المضمّنة: %@. تشمل المساعدات داخل حزمة التطبيق. قد تُحتسب الذاكرة المشتركة أكثر من مرة.	Processus inclus : %@. Les assistants du paquet de l’app sont inclus. La mémoire partagée peut être comptée plusieurs fois.
+100	受保护的路径	सुरक्षित पथ	Ruta protegida	مسار محمي	Chemin protégé
+101	提供音频录制和播放。	ऑडियो रिकॉर्डिंग और प्लेबैक देता है।	Proporciona grabación y reproducción de audio.	يوفر تسجيل الصوت وتشغيله.	Assure l’enregistrement et la lecture audio.
+102	退出	बाहर निकलें	Salir	إنهاء	Quitter
+103	退出 %@？	%@ से बाहर निकलें?	¿Salir de %@?	إنهاء %@؟	Quitter %@ ?
+104	退出建议	बंद करने की सलाह	Consejo de salida	نصيحة الإنهاء	Conseil de fermeture
+105	退出应用…	ऐप से बाहर निकलें…	Salir de la aplicación…	إنهاء التطبيق…	Quitter l’application…
+106	不用时可退出	ज़रूरत न हो तो बंद करें	Salir si no se usa	إنهاء إن لم يلزم	Quitter si inutile
+107	已就绪 — 可以合盖	तैयार — ढक्कन बंद कर सकते हैं	Listo — puede cerrar la tapa	جاهز — يمكنك إغلاق الغطاء	Prêt — vous pouvez fermer le couvercle
+108	接收和发送邮件。	ईमेल भेजता और प्राप्त करता है।	Recibe y envía correo.	يستقبل البريد ويرسله.	Reçoit et envoie des e-mails.
+109	刷新	रीफ़्रेश करें	Actualizar	تحديث	Actualiser
+110	移除合盖服务	ढक्कन सेवा हटाएँ	Eliminar servicio de tapa	إزالة خدمة الغطاء	Supprimer le service couvercle
+111	移除 Spacer 合盖服务	Spacer की ढक्कन-बंद सेवा हटाएँ	Eliminar el servicio de tapa cerrada de Spacer	إزالة خدمة الغطاء المغلق لـ Spacer	Supprimer le service couvercle fermé de Spacer
+112	请求已发送。应用可能会要求您保存更改。	अनुरोध भेजा गया। ऐप बदलाव सहेजने को कह सकता है।	Solicitud enviada. La app puede pedirle que guarde los cambios.	أُرسل الطلب. قد يطلب التطبيق حفظ التغييرات.	Demande envoyée. L’app peut vous proposer d’enregistrer les modifications.
+113	请先检查	पहले जाँचें	Revisar antes	راجع أولًا	Vérifier d’abord
+114	运行命令。退出可能会中断命令。	कमांड चलाता है। बाहर निकलने से वे बाधित हो सकते हैं।	Ejecuta comandos. Salir puede interrumpirlos.	يشغّل الأوامر. قد يؤدي الإنهاء إلى مقاطعتها.	Exécute des commandes. Quitter peut les interrompre.
+115	示例数据 — 无法关闭任何进程	नमूना डेटा — कोई प्रक्रिया बंद नहीं की जा सकती	Datos de ejemplo — no se puede cerrar ningún proceso	بيانات تجريبية — لا يمكن إنهاء أي عملية	Données d’exemple — aucun processus ne peut être fermé
+116	示例数据 — 电源设置未更改	नमूना डेटा — पावर सेटिंग नहीं बदली गई	Datos de ejemplo — ajustes de energía sin cambios	بيانات تجريبية — لم تتغير إعدادات الطاقة	Données d’exemple — réglages d’alimentation inchangés
+117	请保存工作并检查后台任务。如果不再需要此应用，可以请求正常退出。	काम सहेजें और पृष्ठभूमि कार्य जाँचें। ऐप की ज़रूरत न हो तो सामान्य निकास माँग सकते हैं।	Guarde el trabajo y revise las tareas en segundo plano. Si no necesita la app, puede solicitar una salida normal.	احفظ عملك وتحقق من مهام الخلفية. إن لم تكن بحاجة للتطبيق، يمكنك طلب إنهاء عادي.	Enregistrez votre travail et vérifiez les tâches en arrière-plan. Si l’app n’est plus utile, vous pouvez demander une fermeture normale.
+118	请保存工作。下载、通话和后台任务可能会中断。	काम सहेजें। डाउनलोड, कॉल और पृष्ठभूमि कार्य बाधित हो सकते हैं।	Guarde el trabajo. Las descargas, llamadas y tareas en segundo plano pueden interrumpirse.	احفظ عملك. قد تتوقف التنزيلات والمكالمات ومهام الخلفية.	Enregistrez votre travail. Les téléchargements, appels et tâches en arrière-plan peuvent être interrompus.
+119	扫描	स्कैन करें	Analizar	فحص	Analyser
+120	扫描完成。	स्कैन पूरा।	Análisis completo.	اكتمل الفحص.	Analyse terminée.
+121	扫描磁盘	डिस्क स्कैन करें	Analizar disco	فحص القرص	Analyser le disque
+122	扫描已停止。大小信息不完整。	स्कैन रुका। आकार अधूरे हैं।	Análisis detenido. Los tamaños están incompletos.	توقف الفحص. الأحجام غير مكتملة.	Analyse arrêtée. Les tailles sont incomplètes.
+123	按名称或 PID 搜索	नाम या PID से खोजें	Buscar por nombre o PID	بحث بالاسم أو PID	Rechercher par nom ou PID
+124	按名称或路径搜索	नाम या पथ से खोजें	Buscar por nombre o ruta	بحث بالاسم أو المسار	Rechercher par nom ou chemin
+125	查看文件夹、探索磁盘占用并审核清理建议。	फ़ोल्डर देखें, डिस्क उपयोग समझें और सफ़ाई सुझाव जाँचें।	Vea sus carpetas, explore el uso del disco y revise las sugerencias de limpieza.	اعرض مجلداتك واستكشف استخدام القرص وراجع اقتراحات التنظيف.	Consultez vos dossiers, explorez l’espace disque et examinez les suggestions de nettoyage.
+126	选择一行以查看用途和退出建议。	उद्देश्य और बंद करने की सलाह देखने के लिए पंक्ति चुनें।	Seleccione una fila para ver su función y consejo de salida.	حدد صفًا لمعرفة الوظيفة ونصيحة الإنهاء.	Sélectionnez une ligne pour voir sa fonction et les conseils de fermeture.
+127	所选项目已移到废纸篓	चुने गए आइटम ट्रैश में भेजे गए	Elementos seleccionados movidos a la Papelera	نُقلت العناصر المحددة إلى سلة المهملات	Éléments sélectionnés placés dans la corbeille
+128	已选择：%@ · %@	चयनित: %@ · %@	Seleccionados: %@ · %@	المحدد: %@ · %@	Sélection : %@ · %@
+129	服务已安装；正在等待活跃任务	सेवा स्थापित; सक्रिय काम की प्रतीक्षा	Servicio instalado; esperando trabajo activo	الخدمة مثبتة؛ بانتظار عمل نشط	Service installé ; en attente de travail actif
+130	会话状态不可用	सत्र की स्थिति उपलब्ध नहीं	Estado de sesiones no disponible	حالة الجلسات غير متاحة	État des sessions indisponible
+131	设置合盖服务…	ढक्कन-बंद सेवा सेट करें…	Configurar servicio de tapa cerrada…	إعداد خدمة الغطاء المغلق…	Configurer le service couvercle fermé…
+132	在访达中显示	Finder में दिखाएँ	Mostrar en Finder	إظهار في Finder	Afficher dans le Finder
+133	正在显示 %@ 项	%@ दिखाए गए	Mostrando %@	عرض %@	%@ affichés
+134	显示应用和进程的资源占用。	ऐप और प्रक्रियाओं का संसाधन उपयोग दिखाता है।	Muestra el uso de recursos de apps y procesos.	يعرض استهلاك موارد التطبيقات والعمليات.	Affiche l’utilisation des ressources des apps et processus.
+135	睡眠防护尚未完全就绪。请保持盖子打开并检查设置。	स्लीप सुरक्षा पूरी तरह तैयार नहीं है। ढक्कन खुला रखें और सेटअप जाँचें।	La prevención del reposo no está lista. Mantenga la tapa abierta y revise la configuración.	منع السكون غير جاهز بالكامل. أبقِ الغطاء مفتوحًا وتحقق من الإعداد.	La protection contre la veille n’est pas prête. Gardez le couvercle ouvert et vérifiez la configuration.
+136	防止睡眠已关闭	स्लीप रोकना बंद है	Prevención del reposo desactivada	منع السكون متوقف	Protection contre la veille désactivée
+137	某些文件夹需要 macOS 授权。如有需要，请在“隐私与安全性”→“完全磁盘访问权限”中添加 Spacer。	कुछ फ़ोल्डर के लिए macOS अनुमति चाहिए। ज़रूरत हो तो गोपनीयता और सुरक्षा → पूर्ण डिस्क पहुँच में Spacer जोड़ें।	Algunas carpetas requieren permiso de macOS. Añada Spacer en Privacidad y seguridad → Acceso total al disco si es necesario.	تتطلب بعض المجلدات إذن macOS. أضف Spacer في الخصوصية والأمان ← الوصول الكامل إلى القرص عند الحاجة.	Certains dossiers nécessitent une autorisation macOS. Ajoutez Spacer dans Confidentialité et sécurité → Accès complet au disque si nécessaire.
+138	空间占用	स्थान उपयोग	Uso del espacio	استخدام المساحة	Utilisation de l’espace
+139	启动应用和系统服务。	ऐप और सिस्टम सेवाएँ शुरू करता है।	Inicia aplicaciones y servicios del sistema.	يبدأ التطبيقات وخدمات النظام.	Démarre les applications et services système.
+140	保持唤醒	जागृत रखें	Mantener despierto	البقاء مستيقظًا	Rester éveillé
+141	工作进行时保持唤醒	काम चलते समय जागृत रहें	Mantenga el Mac despierto mientras trabaja	البقاء مستيقظًا أثناء العمل	Rester éveillé pendant le travail
+142	停止	रोकें	Detener	إيقاف	Arrêter
+143	建议	सुझाव	Sugerencias	اقتراحات	Suggestions
+144	同步文件。退出会暂停同步。	फ़ाइलें सिंक करता है। बाहर निकलने पर सिंक रुकता है।	Sincroniza archivos. Salir pausa la sincronización.	يزامن الملفات. الإنهاء يوقف المزامنة مؤقتًا.	Synchronise les fichiers. Quitter suspend la synchronisation.
+145	同步 iCloud 云盘文件。	iCloud Drive फ़ाइलें सिंक करता है।	Sincroniza archivos de iCloud Drive.	يزامن ملفات iCloud Drive.	Synchronise les fichiers iCloud Drive.
+147	macOS 内核管理硬件、内存和温度。	macOS कर्नेल हार्डवेयर, मेमोरी और तापमान प्रबंधित करता है।	El núcleo de macOS gestiona el hardware, la memoria y la temperatura.	تدير نواة macOS العتاد والذاكرة والحرارة.	Le noyau macOS gère le matériel, la mémoire et la température.
+148	跟踪文件系统更改。	फ़ाइल सिस्टम के बदलाव देखता है।	Supervisa los cambios del sistema de archivos.	يتتبع تغييرات نظام الملفات.	Suit les modifications du système de fichiers.
+149	无法读取进程信息	प्रक्रियाएँ नहीं पढ़ी जा सकीं	No se pueden leer los procesos	تعذرت قراءة العمليات	Lecture des processus impossible
+150	无法发送请求。请刷新列表。	अनुरोध नहीं भेजा जा सका। सूची रीफ़्रेश करें।	No se pudo enviar la solicitud. Actualice la lista.	تعذر إرسال الطلب. حدّث القائمة.	Envoi de la demande impossible. Actualisez la liste.
+151	正在更新…	अपडेट जारी…	Actualizando…	جارٍ التحديث…	Actualisation…
+152	查看和编辑图像与 PDF 文件。	चित्र और PDF फ़ाइलें देखता और संपादित करता है।	Visualiza y edita imágenes y archivos PDF.	يعرض الصور وملفات PDF ويحررها.	Affiche et modifie les images et fichiers PDF.
+153	带有扩展和终端的 Visual Studio Code 编辑器。	एक्सटेंशन और टर्मिनल वाला Visual Studio Code संपादक।	Editor Visual Studio Code con extensiones y terminales.	محرر Visual Studio Code مع الإضافات والطرفيات.	Éditeur Visual Studio Code avec extensions et terminaux.
+154	请观察多次刷新后持续的 CPU 占用。仅内存占用较高并不代表应用会拖慢 Mac。	कई अपडेट में लगातार CPU उपयोग देखें। केवल अधिक मेमोरी उपयोग का अर्थ यह नहीं कि ऐप Mac धीमा कर रहा है।	Observe el uso sostenido de CPU durante varias actualizaciones. Un alto uso de memoria no implica por sí solo que la app ralentice el Mac.	راقب استهلاك CPU المستمر عبر عدة تحديثات. ارتفاع استخدام الذاكرة وحده لا يعني أن التطبيق يبطئ Mac.	Observez l’usage CPU sur plusieurs actualisations. Une forte utilisation mémoire ne signifie pas à elle seule qu’une app ralentit le Mac.
+155	用于浏览网站的网页浏览器。	वेबसाइट देखने वाला वेब ब्राउज़र।	Navegador para visitar sitios web.	متصفح لعرض المواقع.	Navigateur pour consulter les sites web.
+156	网页浏览器。不再需要时请关闭资源占用较高的标签页。	वेब ब्राउज़र। ज़रूरत न हो तो अधिक संसाधन वाले टैब बंद करें।	Navegador web. Cierre las pestañas que consuman muchos recursos si ya no las necesita.	متصفح ويب. أغلق علامات التبويب كثيفة الاستهلاك عندما لا تحتاجها.	Navigateur web. Fermez les onglets gourmands devenus inutiles.
+157	网页浏览器。标签页和扩展会在单独进程中运行。	वेब ब्राउज़र। टैब और एक्सटेंशन अलग प्रक्रियाओं में चलते हैं।	Navegador web. Las pestañas y extensiones se ejecutan en procesos separados.	متصفح ويب. تعمل علامات التبويب والإضافات في عمليات منفصلة.	Navigateur web. Les onglets et extensions s’exécutent dans des processus séparés.
+158	没有服务时，只能防止因空闲而睡眠。	सेवा के बिना केवल निष्क्रियता वाली स्लीप रोकी जा सकती है।	Sin el servicio, solo se puede evitar el reposo por inactividad.	دون الخدمة، يمكن منع سكون الخمول فقط.	Sans le service, seule la veille d’inactivité peut être empêchée.
+159	工作聊天和通话。	कार्यस्थल चैट और कॉल।	Chats y llamadas de trabajo.	دردشات ومكالمات العمل.	Discussions et appels professionnels.
+160	Mac 在活跃的本地 Codex 会话期间保持唤醒。最后一个任务结束后，将恢复正常睡眠。	सक्रिय स्थानीय Codex सत्रों के दौरान Mac जागृत रहता है। अंतिम कार्य पूरा होने पर सामान्य स्लीप फिर शुरू होती है।	El Mac permanece despierto durante las sesiones locales activas de Codex. Cuando termina la última tarea, vuelve el reposo normal.	يبقى Mac مستيقظًا أثناء جلسات Codex المحلية النشطة. عند انتهاء آخر مهمة يعود السكون العادي.	Votre Mac reste éveillé pendant les sessions Codex locales actives. À la fin de la dernière tâche, la veille normale reprend.

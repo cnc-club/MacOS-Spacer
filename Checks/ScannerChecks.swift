@@ -2,6 +2,7 @@ import Foundation
 
 @main struct ScannerChecks {
     static func main() throws {
+        precondition(T("100% CPU = one core · RSS memory · ") == "100% CPU = one core · RSS memory · ", "Literal percentages must not be parsed as format specifiers")
         let fm = FileManager.default
         let root = FolderNavigation.canonical(fm.temporaryDirectory).appendingPathComponent(UUID().uuidString)
         try fm.createDirectory(at: root.appendingPathComponent("sub"), withIntermediateDirectories: true)

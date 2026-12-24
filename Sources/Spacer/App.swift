@@ -3,24 +3,50 @@ import AppKit
 import Darwin
 
 @main struct SpacerApp: App {
+
     init() {
+        if let index = CommandLine.arguments.firstIndex(of: "--export-screenshots"), CommandLine.arguments.indices.contains(index + 1) {
+            do { try ScreenshotExporter.run(into: URL(fileURLWithPath: CommandLine.arguments[index + 1])); exit(0) }
+            catch { print("FAIL: native screenshot export: \(error)"); exit(1) }
+        }
+        if CommandLine.arguments.contains("--check-sessions") {
+            do { print("PASS: active session metadata read (\(try SessionReader().count()) sessions); no sleep settings changed"); exit(0) }
+            catch { print("Session status unavailable (missing or incompatible local Codex metadata)"); exit(1) }
+        }
+        if CommandLine.arguments.contains("--check-processes") {
+            do {
+                let rows = try readProcessItems()
+                guard !rows.isEmpty, rows.contains(where: { $0.id == getpid() }),
+                      rows.allSatisfy({ $0.cpu.isFinite && $0.cpu >= 0 && $0.kb >= 0 }),
+                      rows.filter({ $0.system || $0.id == getpid() }).allSatisfy({ !$0.allowed })
+                else { exit(1) }
+                print("PASS: process sampling, self detection, nonnegative resource values and protected system rows (\(rows.count) processes)")
+                exit(0)
+            } catch { print("FAIL: process sampling"); exit(1) }
+        }
         if CommandLine.arguments.contains("--verify-bundle") {
             let resources = Bundle.main.resourceURL
             let expected = resources?.appendingPathComponent("Spacer_Spacer.bundle")
             let packaged = expected.flatMap { Bundle(path: $0.path) }
             let en = packaged?.path(forResource: "en", ofType: "lproj").flatMap(Bundle.init(path:))
             let ru = packaged?.path(forResource: "ru", ofType: "lproj").flatMap(Bundle.init(path:))
-            let valid = Bundle.main.bundleURL.pathExtension == "app"
+            let allLanguagesPresent = Localization.languages.allSatisfy { item in
+                guard let path = packaged?.path(forResource: item.code.lowercased(), ofType: "lproj"),
+                      let bundle = Bundle(path: path) else { return false }
+                return bundle.localizedString(forKey: "Language", value: nil, table: nil) != "Language" || item.code == "en"
+            }
+            let valid = allLanguagesPresent && PowerIdentity.value("linkCDHash")?.count == 40
+                && Bundle.main.bundleURL.pathExtension == "app"
                 && packaged != nil
                 && Localization.resourceBundle.bundleURL == packaged?.bundleURL
                 && en?.localizedString(forKey: "Language", value: nil, table: nil) == "Language"
                 && ru?.localizedString(forKey: "Language", value: nil, table: nil) == "Язык"
                 && resources.map { FileManager.default.fileExists(atPath: $0.appendingPathComponent("LICENSE.txt").path) } == true
-            print(valid ? "PASS: standalone app, bundled English/Russian resources and MIT license" : "FAIL: app resources are missing or depend on the build folder")
+            print(valid ? "PASS: standalone app, seven bundled languages, power helper identities and MIT license" : "FAIL: app resources are missing or depend on the build folder")
             exit(valid ? 0 : 1)
         }
     }
-    var body: some Scene { WindowGroup { ContentView().frame(minWidth: 1200, minHeight: 680) } }
+    var body: some Scene { WindowGroup { UnifiedView().frame(minWidth: 1200, minHeight: 680) }.defaultSize(width: 1200, height: 740) }
 }
 
 struct Ring: Shape {
@@ -75,10 +101,6 @@ struct ContentView: View {
                 Image(systemName: "internaldrive.fill").font(.title).foregroundStyle(.blue)
                 VStack(alignment: .leading) { Text("Spacer").font(.title2.bold()); Text(T("A simple, free disk space utility for macOS")).foregroundStyle(.secondary) }
                 Spacer()
-                Picker(T("Language"), selection: $language) {
-                    Text("English").tag("en")
-                    Text("Русский").tag("ru")
-                }.labelsHidden().frame(width: 95).help(T("Language"))
                 if let volume {
                     VStack(alignment: .trailing, spacing: 4) {
                         Text(T("Free %@ of %@", bytes(volume.available), bytes(volume.total))).font(.callout.bold())
@@ -244,5 +266,51 @@ struct ContentView: View {
         }
         cache.removeAll()
         scan(root.url, notice: errors.isEmpty ? LocalizedMessage("Selected items moved to Trash") : LocalizedMessage("Could not move: %@", errors.joined(separator: "; ")))
+    }
+}
+
+struct UnifiedView: View {
+    @AppStorage("appLanguage") private var language = "en"
+    @StateObject private var awake = AwakeMonitor()
+    @State private var tab = CommandLine.arguments.contains("--awake") ? 2 : CommandLine.arguments.contains("--monitor") ? 1 : CommandLine.arguments.contains("--scan") ? 0 : 2
+    init(initialTab: Int? = nil) {
+        _tab = State(initialValue: initialTab ?? (CommandLine.arguments.contains("--awake") ? 2 : CommandLine.arguments.contains("--monitor") ? 1 : CommandLine.arguments.contains("--scan") ? 0 : 2))
+    }
+    private func tabButton(_ index: Int, _ key: String, _ icon: String) -> some View {
+        Button { tab = index } label: {
+            Label(T(key), systemImage: icon).font(.headline)
+                .padding(.horizontal, 16).padding(.vertical, 10)
+                .background(tab == index ? Color.accentColor.opacity(0.24) : Color.clear, in: RoundedRectangle(cornerRadius: 10))
+        }.buttonStyle(.plain)
+    }
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Label("Spacer", systemImage: "gauge.with.dots.needle.50percent").font(.headline)
+                Text(T("Free disk space, CPU and memory in one app")).foregroundStyle(.secondary)
+                Spacer()
+                Picker(T("Language"), selection: $language) {
+                    ForEach(Localization.languages, id: \.code) { item in
+                        Text(item.name).tag(item.code)
+                    }
+                }.frame(width: 190)
+            }.padding(.horizontal, 20).padding(.vertical, 10)
+            HStack(spacing: 8) {
+                tabButton(2, "Stay Awake", "moon.zzz")
+                tabButton(0, "Disk space", "internaldrive")
+                tabButton(1, "CPU & Memory", "waveform.path.ecg")
+                Spacer()
+            }.padding(.horizontal, 20).padding(.bottom, 10)
+            Divider()
+            ZStack {
+                ContentView().opacity(tab == 0 ? 1 : 0).allowsHitTesting(tab == 0).accessibilityHidden(tab != 0)
+                ProcessDashboard(active: tab == 1).opacity(tab == 1 ? 1 : 0).allowsHitTesting(tab == 1).accessibilityHidden(tab != 1)
+                AwakeView(monitor: awake).opacity(tab == 2 ? 1 : 0).allowsHitTesting(tab == 2).accessibilityHidden(tab != 2)
+            }
+        }.environment(\.locale, Locale(identifier: language))
+            .environment(\.layoutDirection, language == "ar" ? .rightToLeft : .leftToRight)
+            .onAppear { awake.start() }
+            .onDisappear { awake.stop() }
+            .onReceive(NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)) { _ in awake.stop() }
     }
 }

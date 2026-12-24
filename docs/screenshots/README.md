@@ -1,15 +1,19 @@
-# Spacer screenshots
+# Spacer interface screenshots
 
-These are captures of the running macOS application with synthetic demonstration files, not generated UI mockups.
+Current version 0.4.0 combines Stay Awake, disk analysis and the Pulse process monitor.
 
-- `disk-usage.png`: free-space display, folder sizes and a two-level circular disk usage chart.
-- `folder-navigation.png`: browsing a subfolder with clickable path breadcrumbs.
-- `cleanup-suggestions.png`: reviewable recommendations for old installers and archives in Downloads.
+- `stay-awake-{en,ru,zh-Hans,hi,es,ar,fr}.png`: the main active-session sleep feature in seven languages.
+- `disk-space-en.png`: sizes, free space, breadcrumbs and two chart rings.
+- `process-monitor-en.png` and `process-monitor-ru.png`: CPU/RSS process tables and service explanations.
 
-The three PNGs have genuine alpha transparency around the application window, with transparent padding and rounded corners. The opaque interface pixels are copied from the real capture without resizing, text replacement or AI redrawing. The conversion script also verifies unchanged interior pixels after decoding the saved PNG.
+These are native offscreen exports of the compiled application's actual SwiftUI/AppKit views, produced by `ScreenshotExporter.swift`. They use sample files and explicitly labeled sample sessions/processes; they do not capture other apps, expose personal conversations, change power settings or terminate real processes. They are not AI-generated mockups. A language's complete native layout is rendered, including right-to-left Arabic.
 
-Regenerate from window captures using `scripts/make-transparent-screenshot.swift`. Raw captures are kept locally in `dist/screenshots-source/` and are not included in the repository.
+Reproduce the source PNGs after building:
 
-`overview.png` is the earlier, non-transparent legacy overview; current documentation uses the three PNGs above.
+```sh
+dist/Spacer.app/Contents/MacOS/Spacer --demo --scan /path/to/sample-folder --export-screenshots "$PWD/dist/native-screenshots"
+```
 
-No personal documents or credentials are shown.
+Transparent padding and rounded outer corners are then added by `scripts/make-transparent-screenshot.swift`. It copies the source interior pixels unchanged and verifies them after decoding the final PNG. Raw exports and packaged binaries remain in ignored `dist/`.
+
+Earlier captures are historical assets. The legacy `overview.png` has no transparency.
