@@ -13,7 +13,7 @@ trap 'rm -rf "$staging"' EXIT
 cp -R "$app_path" "$staging/Spacer.app"
 ln -s /Applications "$staging/Applications"
 cat > "$staging/Read Me.txt" <<'TXT'
-Spacer — a simple, free disk space utility for macOS
+Spacer — free disk space, CPU and memory monitor for macOS
 
 No build tools or installer required. Double-click Spacer.app to run it
 straight from this disk image, or copy it to Applications or any writable

@@ -18,7 +18,7 @@ cat > dist/Spacer.app/Contents/Info.plist <<'PLIST'
 <key>CFBundleIdentifier</key><string>local.spacer.app</string>
 <key>CFBundleName</key><string>Spacer</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>CFBundleShortVersionString</key><string>0.3.0</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleLocalizations</key><array><string>en</string><string>ru</string></array>
